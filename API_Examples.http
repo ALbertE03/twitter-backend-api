@@ -1,0 +1,146 @@
+### Twitter Backend API - Ejemplos de Uso
+### Server: http://localhost:5124
+
+###
+# 1. REGISTRO DE USUARIO
+POST http://localhost:5124/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "usuario_ejemplo",
+  "email": "usuario@ejemplo.com",
+  "password": "MiPassword123!",
+  "confirmPassword": "MiPassword123!"
+}
+
+###
+# 2. INICIO DE SESIÓN (con usuarios de prueba ya existentes)
+POST http://localhost:5124/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@twitter.com",
+  "password": "User123!"
+}
+
+###
+# 3. INICIO DE SESIÓN COMO ADMIN
+POST http://localhost:5124/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@twitter.com",
+  "password": "Admin123!"
+}
+
+###
+# 4. VERIFICAR EMAIL DISPONIBLE
+GET http://localhost:5124/api/auth/check-email/nuevo@test.com
+
+###
+# 5. VERIFICAR USERNAME DISPONIBLE
+GET http://localhost:5124/api/auth/check-username/nuevo_usuario
+
+###
+# 6. OBTENER INFORMACIÓN DEL USUARIO ACTUAL (requiere token)
+GET http://localhost:5124/api/auth/me
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 7. OBTENER TODOS LOS TWEETS (requiere token)
+GET http://localhost:5124/api/tweets
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 8. OBTENER TWEETS CON PAGINACIÓN (requiere token)
+GET http://localhost:5124/api/tweets?page=1&pageSize=10
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 9. OBTENER UN TWEET ESPECÍFICO (público)
+GET http://localhost:5124/api/tweets/1
+
+###
+# 10. CREAR UN NUEVO TWEET (requiere token)
+POST http://localhost:5124/api/tweets
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+  "content": "¡Mi primer tweet desde la API! 🚀 #TwitterBackend"
+}
+
+###
+# 11. ACTUALIZAR UN TWEET (requiere token y ser el autor)
+PUT http://localhost:5124/api/tweets/1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+  "content": "Tweet actualizado con nueva información 📝"
+}
+
+###
+# 12. DAR LIKE A UN TWEET (requiere token)
+POST http://localhost:5124/api/tweets/1/like
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 13. OBTENER TWEETS EN TENDENCIA (requiere token)
+GET http://localhost:5124/api/tweets/trending?limit=5
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 14. ELIMINAR UN TWEET (requiere token y ser el autor o admin)
+DELETE http://localhost:5124/api/tweets/1
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+# 15. CAMBIAR CONTRASEÑA (requiere token)
+POST http://localhost:5124/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+  "currentPassword": "User123!",
+  "newPassword": "NuevaPassword123!",
+  "confirmNewPassword": "NuevaPassword123!"
+}
+
+###
+# 16. RENOVAR TOKEN
+POST http://localhost:5124/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "TU_REFRESH_TOKEN_AQUI"
+}
+
+###
+# 17. CERRAR SESIÓN
+POST http://localhost:5124/api/auth/logout
+
+###
+# 18. REVOCAR TOKEN (requiere token)
+POST http://localhost:5124/api/auth/revoke-token
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+{
+  "refreshToken": "TU_REFRESH_TOKEN_AQUI"
+}
+
+###
+# FLUJO COMPLETO DE EJEMPLO:
+# 1. Ejecuta el login (ejemplo #2 o #3)
+# 2. Copia el token de la respuesta
+# 3. Reemplaza "TU_TOKEN_AQUI" en los ejemplos que lo requieren
+# 4. ¡Ya puedes usar todos los endpoints!
+
+###
+# NOTAS:
+# - Los tokens expiran en 15 minutos por seguridad
+# - Los refresh tokens duran 7 días
+# - Usuarios de prueba ya creados:
+#   * admin@twitter.com (Admin123!) - Rol: Admin
+#   * test@twitter.com (User123!) - Rol: User

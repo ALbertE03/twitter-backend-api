@@ -1,0 +1,99 @@
+### ===================================================================
+### 🔐 TWITTER BACKEND API - AUTENTICACIÓN OBLIGATORIA
+### ===================================================================
+### ⚠️  IMPORTANTE: Solo 2 endpoints son públicos (register/login)
+### ⚠️  El resto requiere Authorization: Bearer token
+### ===================================================================
+
+# Variables
+@baseUrl = http://localhost:5124
+@contentType = application/json
+
+###############################################
+### 📢 ENDPOINTS PÚBLICOS (solo estos 2)
+###############################################
+
+### 1. 📝 Register New User - PÚBLICO
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "username": "newuser",
+  "email": "newuser@example.com",
+  "password": "NewUser123!",
+  "confirmPassword": "NewUser123!"
+}
+
+### 2. 🔑 Login - PÚBLICO (Use this to get your JWT token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "test@twitter.com",
+  "password": "User123!"
+}
+
+###############################################
+### 🔒 TODOS LOS DEMÁS REQUIEREN AUTENTICACIÓN
+###############################################
+### ⚠️ Copia el token del login y agrégalo a las siguientes peticiones
+###############################################
+
+# Token obtenido del login (reemplaza con tu token real)
+@token = Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Refresh Token
+POST {{baseUrl}}/api/auth/refresh-token
+Content-Type: {{contentType}}
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN_HERE"
+}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+###############################################
+### TWEETS
+###############################################
+
+### Get All Tweets
+GET {{baseUrl}}/api/tweets?page=1&pageSize=10
+
+### Create New Tweet
+POST {{baseUrl}}/api/tweets
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: {{contentType}}
+
+{
+  "content": "¡Mi primer tweet con autenticación JWT! 🚀"
+}
+
+### Like/Unlike Tweet
+POST {{baseUrl}}/api/tweets/1/like
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Delete Tweet
+DELETE {{baseUrl}}/api/tweets/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+###############################################
+### USERS
+###############################################
+
+### Get Current User Profile
+GET {{baseUrl}}/api/users/profile
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Update Profile
+PUT {{baseUrl}}/api/users/1
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+Content-Type: {{contentType}}
+
+{
+  "username": "updatedusername",
+  "email": "updated@example.com"
+}
